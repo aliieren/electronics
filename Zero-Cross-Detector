@@ -90,7 +90,7 @@ Bu sinyal, mikrodenetleyici tarafından okunarak şebeke senkronizasyonu ve zama
 
 Aşağıdaki görselde projenin AMC1200 izolasyon yükselteci ve LM2901 karşılaştırıcı katından oluşan elektronik şematiği gösterilmektedir.
 
-![Zero-Cross Detector Circuit Schematic](docs/images/zero-cross-schematic.png)
+![Zero-Cross Detector Circuit Schematic](zero-cross-schematic.png)
 
 *Şekil 1. AMC1200 ve LM2901 tabanlı Zero-Cross Detector devre şematiği.*
 
