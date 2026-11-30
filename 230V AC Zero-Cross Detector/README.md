@@ -1,178 +1,107 @@
 # ⚡ 230V AC Zero-Cross Detector
-### AMC1200 İzolasyon Yükselteci ve LM2901 Karşılaştırıcı Tabanlı Sıfır Geçiş Algılama Devresi
+### AMC1200 Isolation Amplifier & LM2901 Comparator Based Design
 
-230V AC şebeke geriliminin sıfır geçiş noktalarını algılamak amacıyla geliştirilen, galvanik izolasyon ve analog sinyal işleme tabanlı bir Zero-Cross Detector tasarımı.
+230V AC şebeke geriliminin sıfır geçiş noktalarını algılamak amacıyla geliştirilen, galvanik izolasyon ve analog sinyal işleme tabanlı bir Zero-Cross Detector devresi.
 
-Bu projede, şebeke geriliminin kontrol elektroniğine izole şekilde aktarılması için **AMC1200 izolasyon yükselteci**, analog sinyalin kare dalga formuna dönüştürülmesi için ise **LM2901 karşılaştırıcı** kullanılmıştır.
+Bu projede, AC giriş sinyalinin kontrol devresine izole şekilde aktarılması için **AMC1200 izolasyon yükselteci**, analog sinyalin dijital kare dalgaya dönüştürülmesi için ise **LM2901 karşılaştırıcı** kullanılmıştır.
 
-Geliştirilen devre, AC şebeke sinyaliyle senkronizasyon gerektiren UPS, inverter ve diğer güç elektroniği uygulamalarında kullanılabilecek bir sıfır geçiş algılama altyapısı sunmaktadır.
+Tasarımın temel amacı; UPS, DC-AC inverter ve diğer güç elektroniği uygulamalarında kullanılabilecek, şebeke sinyaliyle senkronize bir sıfır geçiş algılama devresi geliştirmektir.
 
----
-
-## 📌 1. Proje Hakkında
-
-Güç elektroniği sistemlerinde AC şebeke geriliminin sıfır geçiş noktalarının doğru şekilde algılanması, senkronizasyon ve anahtarlama kontrolü açısından önemli bir gereksinimdir.
-
-Bu proje kapsamında, 230V AC giriş gerilimini algılayarak kontrol tarafında kullanılabilecek dijital seviyeli kare dalga sinyali üreten bir devre tasarlanmıştır.
-
-Tasarımın temelinde iki aşamalı bir sinyal işleme mimarisi bulunmaktadır:
-
-1. **İzolasyon ve gerilim algılama:** AMC1200 kullanılarak girişteki AC sinyalinin galvanik izolasyon altında kontrol tarafına aktarılması.
-2. **Sinyal karşılaştırma ve kare dalga üretimi:** LM2901 kullanılarak izole analog sinyalin karşılaştırılması ve kare dalga çıkışının elde edilmesi.
-
-Devrenin tasarımı ve simülasyon çalışmaları tamamlanmış, LM2901 çıkışında kare dalga sinyali elde edilmiştir.
-
-## ⚙️ 2. Temel Özellikler
+## 1. Proje Özellikleri
 
 | Özellik | Açıklama |
 |---|---|
-| Giriş gerilimi | 230V AC |
+| AC giriş | 230V AC |
 | İzolasyon entegresi | AMC1200 |
 | Karşılaştırıcı | LM2901 |
 | Algılama yöntemi | Analog sinyal karşılaştırma |
-| Çıkış sinyali | Kare dalga (Square Wave) |
-| Temel fonksiyon | Zero-Cross Detection |
-| Tasarım aşaması | Şematik ve simülasyon tamamlandı |
+| Çıkış | Kare dalga (Square Wave) |
+| Histerezis | Pozitif geri besleme |
+| Tasarım durumu | Şematik ve simülasyon tamamlandı |
 
-## 🔬 3. Devrenin Çalışma Prensibi
+## 2. Çalışma Prensibi
 
-Devre, yüksek gerilim algılama ve düşük gerilimli sinyal işleme olmak üzere iki temel bölümden oluşmaktadır.
+Devre iki temel aşamadan oluşmaktadır:
 
-### 3.1. AMC1200 – Galvanik İzolasyon ve Gerilim Algılama
+**1. AMC1200 – İzole Gerilim Algılama**
 
-Devrenin giriş katında Texas Instruments tarafından üretilen AMC1200 izolasyon yükselteci kullanılmaktadır.
+AMC1200, uygun giriş ölçeklendirme ve koruma devresi üzerinden uygulanan AC sinyalini galvanik izolasyon sağlayarak kontrol tarafına aktarır. Böylece yüksek gerilim giriş bölümü ile düşük gerilimli sinyal işleme bölümü elektriksel olarak ayrılır.
 
-230V AC giriş sinyali, uygun giriş ölçeklendirme ve koruma elemanları üzerinden AMC1200 girişine uygulanır.
+**2. LM2901 – Sıfır Geçiş Algılama**
 
-AMC1200, giriş tarafındaki analog sinyal bilgisini galvanik izolasyon sağlayarak çıkış tarafına aktarır. Böylece şebeke geriliminin bulunduğu bölüm ile düşük gerilimli kontrol elektroniği birbirinden elektriksel olarak ayrılır.
+AMC1200 çıkışından elde edilen analog sinyal LM2901 karşılaştırıcısına uygulanır. Karşılaştırıcı, sinyali referans gerilimiyle değerlendirerek AC giriş sinyaliyle senkronize kare dalga üretir.
 
-Bu aşamada elde edilen izole analog sinyal, sonraki karşılaştırıcı katı için kullanılır.
+Ayrıca R5 (1 MΩ) üzerinden oluşturulan pozitif geri besleme ile histerezis davranışı sağlanarak karşılaştırıcı çıkışında gürültü kaynaklı istenmeyen anahtarlamaların önlenmesi hedeflenmiştir.
 
-### 3.2. LM2901 – Analog Sinyalden Kare Dalga Üretimi
+## 3. Devre Şematiği
 
-AMC1200 çıkışından elde edilen analog sinyal LM2901 karşılaştırıcısına uygulanır.
+AMC1200 izolasyon katı ve LM2901 karşılaştırıcı katından oluşan devrenin tam şematiği:
 
-LM2901, giriş sinyalini belirlenen referans gerilimiyle karşılaştırarak lojik seviyeli bir çıkış oluşturur.
+![Zero-Cross Detector Schematic](zero-cross-schematic.png)
 
-AC sinyalinin referans seviyesini geçtiği ve altına indiği noktalar, karşılaştırıcının çıkış durumunun değişmesini sağlar.
+*Şekil 1. Zero-Cross Detector devre şematiği.*
 
-Böylece AC giriş sinyaliyle ilişkili bir kare dalga elde edilir.
+## 4. Simülasyon ve Performans Analizi
 
-Bu sinyal, mikrodenetleyici tarafından okunarak şebeke senkronizasyonu ve zamanlama işlemlerinde kullanılabilir.
+Devrenin çalışma performansı simülasyon ortamında incelenmiştir. Simülasyonda VG1 giriş sinyali, AMC1200 çıkış sinyali ve LM2901_OUT1 kare dalga çıkışı birlikte değerlendirilmiştir.
 
-### 3.3. Sinyal Akış Diyagramı
+**Simülasyonda gözlemlenen temel sonuçlar:**
 
-```text
-       230V AC MAINS INPUT
-                |
-                v
-      INPUT SCALING & PROTECTION
-                |
-                v
-          AMC1200
-      ISOLATION AMPLIFIER
-                |
-                v
-       ISOLATED ANALOG SIGNAL
-                |
-                v
-             LM2901
-          COMPARATOR
-                |
-                v
-        SQUARE WAVE OUTPUT
-                |
-                v
-       MICROCONTROLLER INPUT
-```
+- **Sıfır Geçiş Senkronizasyonu:** VG1 AC sinyalinin sıfır geçişleri ile LM2901_OUT1 çıkışının durum değişimleri arasında görsel olarak belirgin bir faz kayması gözlemlenmemiştir.
+- **%50 Duty Cycle:** Kare dalganın HIGH ve LOW süreleri eşit olacak şekilde gözlemlenmiştir.
+- **Histerezis Davranışı:** R5 (1 MΩ) pozitif geri besleme direnci, karşılaştırma eşiğinin çıkış durumuna bağlı olarak değişmesini sağlayarak gürültü kaynaklı hızlı anahtarlamaları önlemeye yardımcı olmaktadır.
+- **Referans ve Sinyal Uyumu:** AMC1200 VOUTP sinyalinin ortalama değeri yaklaşık 1,3 V, VF1 referans sinyalinin ortalama değeri ise yaklaşık 1,27 V olarak gözlemlenmiştir.
 
-## 🖥️ 4. Devre Şematiği
-
-Aşağıdaki görselde projenin AMC1200 izolasyon yükselteci ve LM2901 karşılaştırıcı katından oluşan elektronik şematiği gösterilmektedir.
-
-![Zero-Cross Detector Circuit Schematic](zero-cross-schematic.png)
-
-*Şekil 1. AMC1200 ve LM2901 tabanlı Zero-Cross Detector devre şematiği.*
-
-## 📊 5. Simülasyon Sonuçları
-
-Tasarlanan devre, simülasyon ortamında incelenerek sinyal işleme aşamaları doğrulanmıştır.
-
-Simülasyon çalışmasında:
-
-- 230V AC giriş sinyali uygulanmıştır.
-- AMC1200 üzerinden izole analog sinyal elde edilmiştir.
-- LM2901 karşılaştırıcı katı kullanılarak analog sinyal kare dalga formuna dönüştürülmüştür.
-- LM2901 çıkışında sıfır geçiş algılamasında kullanılabilecek kare dalga sinyali gözlemlenmiştir.
+Bu sonuçlar, tasarlanan izolasyon ve karşılaştırıcı katlarının simülasyon ortamında beklenen sinyal işleme davranışını sergilediğini göstermektedir.
 
 ![Zero-Cross Detector Simulation](zero-cross-simulation.png)
 
-*Şekil 2. Zero-Cross Detector devresinin simülasyon sonuçları.*
+*Şekil 2. AC giriş, AMC1200 sinyali, referans gerilimi ve LM2901 kare dalga çıkışının simülasyon sonuçları.*
 
-## 🔧 6. Kullanılan Bileşenler
+## 5. Kullanılan Bileşenler
 
 | Bileşen | Görevi |
 |---|---|
-| AMC1200 | İzole analog sinyal aktarımı |
+| AMC1200 | Galvanik izolasyon ve analog sinyal aktarımı |
 | LM2901 | Karşılaştırma ve kare dalga üretimi |
 | BYV26C | Hızlı toparlanmalı diyot |
-| Dirençler | Gerilim ölçeklendirme ve sinyal işleme |
-| Kondansatörler | Filtreleme ve sinyal düzenleme |
+| R5 (1 MΩ) | Histerezis için pozitif geri besleme |
+| Dirençler ve kondansatörler | Sinyal ölçeklendirme ve filtreleme |
 
-## 🎯 7. Uygulama Alanları
+## 6. Kullanım Alanları
 
-Bu tasarım, AC şebeke sinyaliyle senkronizasyon gerektiren çeşitli güç elektroniği uygulamalarında değerlendirilebilir.
+- Kesintisiz Güç Kaynakları (UPS)
+- DC-AC inverter sistemleri
+- AC şebeke senkronizasyonu
+- Mikrodenetleyici tabanlı güç elektroniği
+- AC anahtarlama ve zamanlama uygulamaları
 
-- **UPS Sistemleri:** Şebeke geriliminin sıfır geçiş noktalarının algılanması ve senkronizasyon.
-- **DC-AC İnverterler:** AC çıkış sinyalinin zamanlama ve senkronizasyon işlemleri.
-- **Şebeke Senkronizasyonu:** AC sinyalinin faz ve zaman bilgilerinin izlenmesi.
-- **Güç Elektroniği Kontrol Sistemleri:** Mikrodenetleyici tabanlı anahtarlama kontrolü.
-- **AC Güç Kontrolü:** Şebekeye bağlı kontrol ve zamanlama uygulamaları.
+## 7. Proje Durumu
 
-## 🚧 8. Proje Durumu ve Geliştirme Planı
+**Şematik tasarım ve simülasyon tamamlanmıştır.**
 
-**Mevcut durum: Şematik tasarım ve simülasyon tamamlandı.**
+AMC1200 tabanlı izolasyon katı ve LM2901 karşılaştırıcı katı tasarlanmış, simülasyonda kare dalga çıkışı başarıyla elde edilmiştir.
 
-| Geliştirme aşaması | Durum |
-|---|---|
-| Devre mimarisinin oluşturulması | Tamamlandı |
-| AMC1200 izolasyon katının tasarlanması | Tamamlandı |
-| LM2901 karşılaştırıcı katının tasarlanması | Tamamlandı |
-| Simülasyon çalışmaları | Tamamlandı |
-| Kare dalga çıkışının elde edilmesi | Başarılı |
-| PCB tasarımı | Geliştirme aşamasında |
-| Gerçek donanım testi | Planlanıyor |
-| Mikrodenetleyici entegrasyonu | Planlanıyor |
+Gelecek geliştirme aşamaları:
 
-### Gelecekteki geliştirmeler
+- PCB tasarımının tamamlanması
+- Gerçek donanım üzerinde testler
+- Sıfır geçiş gecikmesinin ölçülmesi
+- Mikrodenetleyici ile senkronizasyon testleri
+- UPS ve inverter sistemlerine entegrasyon
 
-- PCB tasarımının tamamlanması.
-- Gerçek donanım üzerinde testlerin gerçekleştirilmesi.
-- Sıfır geçiş algılama gecikmesinin ölçülmesi.
-- Farklı giriş gerilimlerinde devre performansının incelenmesi.
-- Mikrodenetleyici ile senkronizasyon testlerinin yapılması.
-- UPS inverter kontrol sistemine entegrasyon.
+## 8. Güvenlik Uyarısı
 
-## ⚠️ 9. Güvenlik Uyarısı
+**DİKKAT: Bu devre 230V AC şebeke gerilimiyle çalışacak şekilde tasarlanmıştır.**
 
-**DİKKAT: Bu proje 230V AC şebeke gerilimiyle çalışacak şekilde tasarlanmıştır.**
+Şebeke gerilimi ölümcül elektrik çarpması riski taşır. PCB tasarımında uygun izolasyon mesafeleri (Creepage & Clearance), giriş koruması ve güvenli test koşulları sağlanmalıdır.
 
-Şebeke gerilimi ölümcül elektrik çarpması ve yangın riski oluşturabilir.
-
-- Yüksek gerilim ve düşük gerilim bölümleri arasında uygun galvanik izolasyon sağlanmalıdır.
-- PCB tasarımında creepage ve clearance mesafeleri ilgili güvenlik standartlarına uygun belirlenmelidir.
-- Giriş koruma elemanları ve uygun sigorta kullanılmalıdır.
-- Testler yalnızca uygun izolasyon, koruma ve ölçüm ekipmanlarına sahip laboratuvar ortamında yapılmalıdır.
-- AMC1200 kullanılması tek başına tüm sistemin güvenli olduğunu garanti etmez.
+AMC1200 kullanılması tek başına tüm sistemin güvenli olduğunu garanti etmez.
 
 Bu proje eğitim, araştırma ve mühendislik geliştirme amacıyla paylaşılmaktadır.
 
-## 👨‍💻 10. Geliştirici Hakkında
-
-Bu proje; analog elektronik, galvanik izolasyon, sinyal işleme ve güç elektroniği alanlarında gerçekleştirilen bir mühendislik geliştirme çalışmasıdır.
-
-**İlgi Alanları:** Güç Elektroniği • Gömülü Sistemler • Analog Elektronik • PCB Tasarımı • UPS ve İnverter Sistemleri
-
 ---
+
+**Geliştirme Alanları:** Analog Elektronik • Galvanik İzolasyon • Sinyal İşleme • Güç Elektroniği • UPS ve İnverter Sistemleri
 
 ⭐ Projeyi faydalı bulduysanız GitHub deposuna yıldız vererek destek olabilirsiniz.
