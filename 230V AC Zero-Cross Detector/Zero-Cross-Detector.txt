@@ -105,7 +105,7 @@ Simülasyon çalışmasında:
 - LM2901 karşılaştırıcı katı kullanılarak analog sinyal kare dalga formuna dönüştürülmüştür.
 - LM2901 çıkışında sıfır geçiş algılamasında kullanılabilecek kare dalga sinyali gözlemlenmiştir.
 
-![Zero-Cross Detector Simulation](docs/images/zero-cross-simulation.png)
+![Zero-Cross Detector Simulation](zero-cross-simulation.png)
 
 *Şekil 2. Zero-Cross Detector devresinin simülasyon sonuçları.*
 
